@@ -3,6 +3,8 @@ name: MarketZen CI/CD
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
 
 jobs:
   build-test:
@@ -27,7 +29,7 @@ jobs:
         working-directory: server
 
       - name: Test server
-        run: npm test || echo "No tests yet"
+        run: npm test
         working-directory: server
 
       # ===== FRONTEND =====
