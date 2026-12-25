@@ -1,21 +1,25 @@
 import express from "express";
+import mongoose from "mongoose";
 import Product from "../models/Product.js";
+import { escapeRegex } from "../utils/sanitize.js";
 
 const router = express.Router();
 
-/* ================= SEARCH PRODUCTS ================= */
 /* ================= SMART SEARCH ================= */
 router.get("/search", async (req, res) => {
   try {
-    const q = req.query.q?.toLowerCase();
+    const rawQuery = typeof req.query.q === "string" ? req.query.q.trim() : "";
 
-    if (!q) return res.json([]);
+    if (!rawQuery) return res.json([]);
+
+    const q = rawQuery.toLowerCase();
+    const safeRegex = escapeRegex(rawQuery);
 
     const products = await Product.find({
       $or: [
-        { name: { $regex: q, $options: "i" } },
-        { category: { $regex: q, $options: "i" } },
-        { tags: { $in: [q] } }
+        { name: { $regex: safeRegex, $options: "i" } },
+        { category: { $regex: safeRegex, $options: "i" } },
+        { tags: { $in: [q] } },
       ],
     })
       .limit(10)
@@ -27,10 +31,13 @@ router.get("/search", async (req, res) => {
   }
 });
 
-
 /* ================= GET PRODUCT BY ID ================= */
 router.get("/:id", async (req, res) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: "Invalid product ID" });
+    }
+
     const product = await Product.findById(req.params.id);
 
     if (!product) {
@@ -39,7 +46,7 @@ router.get("/:id", async (req, res) => {
 
     res.json(product);
   } catch (err) {
-    res.status(500).json({ message: "Invalid product ID" });
+    res.status(500).json({ message: "Failed to fetch product" });
   }
 });
 

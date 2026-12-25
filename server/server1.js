@@ -1,7 +1,13 @@
-import 'dotenv/config';
+import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
+import { Server } from "socket.io";
+import http from "http";
+
+// Config & Utils
+import { getAllowedOrigins } from "./config/cors.js";
+import { isValidRoomId } from "./utils/sanitize.js";
 
 // Routes
 import authRoutes from "./routes/auth.js";
@@ -17,21 +23,20 @@ import paymentRoutes from "./routes/paymentRoutes.js";
 import aiRoutes from "./routes/aiRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
 
-import { Server } from "socket.io";
-import http from "http";
 import Message from "./models/Message.js";
+
+const allowedOrigins = getAllowedOrigins();
+const corsOptions = {
+  origin: allowedOrigins,
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+};
 
 const app = express();
 const httpServer = http.createServer(app);
 const io = new Server(httpServer, {
   cors: {
-    origin: [
-      "http://localhost:5173",
-      "http://localhost:5174",
-      "http://localhost:3000",
-      "https://ecommerce-7lph.vercel.app",
-      "https://marketgen-ai-ecommerce.vercel.app"
-    ],
+    origin: allowedOrigins,
     methods: ["GET", "POST"],
     credentials: true,
   },
@@ -41,29 +46,33 @@ const io = new Server(httpServer, {
 io.on("connection", (socket) => {
   console.log("⚡ User Connected:", socket.id);
 
-  socket.on("join_room", (data) => {
-    socket.join(data);
-    console.log(`👤 User joined room: ${data}`);
+  socket.on("join_room", (room) => {
+    if (!isValidRoomId(room)) return;
+    socket.join(room);
+    console.log(`👤 User joined room: ${room}`);
   });
 
   socket.on("send_message", async (data) => {
-    const { sender, receiver, message, senderName, isAdmin, room } = data;
-    
+    const { sender, receiver, message, senderName, isAdmin, room } = data || {};
+    if (!isValidRoomId(room) || typeof message !== "string" || !message.trim()) {
+      return;
+    }
+
     try {
       const newMessage = new Message({
         sender,
         receiver,
         senderName,
-        message,
-        isAdmin,
-        room
+        message: message.trim(),
+        isAdmin: Boolean(isAdmin),
+        room,
       });
       await newMessage.save();
-      
+
       socket.to(room).emit("receive_message", newMessage);
       socket.to("admin").emit("receive_message", newMessage);
     } catch (err) {
-      console.error("❌ Error saving message:", err);
+      console.error("❌ Error saving message:", err.message);
     }
   });
 
@@ -73,24 +82,16 @@ io.on("connection", (socket) => {
 });
 
 // Middleware
-app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "http://localhost:5174",
-    "https://ecommerce-7lph.vercel.app",
-    "https://marketgen-ai-ecommerce.vercel.app"
-  ],
-  credentials: true,
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-}));
-app.options("*", cors()); // Handle preflight for all routes
-app.use(express.json());
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
+app.use(express.json({ limit: "2mb" }));
 
 // Database
-mongoose.connect(process.env.MONGO_URI)
+mongoose
+  .connect(process.env.MONGO_URI)
   .then(() => console.log("✅ MongoDB Connected"))
   .catch((err) => {
-    console.error("❌ MongoDB Connection Error:", err);
+    console.error("❌ MongoDB Connection Error:", err.message);
     process.exit(1);
   });
 
@@ -110,6 +111,10 @@ app.use("/api/reviews", reviewRoutes);
 
 // Get chat history for a room
 app.get("/api/chat/:room", async (req, res) => {
+  if (!isValidRoomId(req.params.room)) {
+    return res.status(400).json({ message: "Invalid chat room identifier" });
+  }
+
   try {
     const messages = await Message.find({ room: req.params.room }).sort({ timestamp: 1 });
     res.json(messages);
@@ -118,31 +123,39 @@ app.get("/api/chat/:room", async (req, res) => {
   }
 });
 
-// Health Check
+// Health Checks
 app.get("/", (req, res) => res.send("API running"));
-
-// Error Handler
-app.use((err, req, res, next) => {
-  console.error("🔥 Server Error:", err.stack);
-  const origin = req.headers.origin;
-  if (origin && [
-    "http://localhost:5173",
-    "http://localhost:5174",
-    "https://ecommerce-7lph.vercel.app",
-    "https://marketgen-ai-ecommerce.vercel.app"
-  ].includes(origin)) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Access-Control-Allow-Credentials', 'true');
-  }
-  res.status(500).json({ 
-    message: "Internal Server Error", 
-    error: err.message,
-    code: err.code,
-    stack: process.env.NODE_ENV === 'production' ? 'hidden' : err.stack
+app.get("/api/health", (req, res) => {
+  const dbReady = mongoose.connection.readyState === 1;
+  res.status(dbReady ? 200 : 503).json({
+    status: dbReady ? "ok" : "degraded",
+    uptime: Math.round(process.uptime()),
+    database: dbReady ? "connected" : "disconnected",
   });
 });
 
-const PORT = process.env.PORT || 4001;
+// 404 Handler
+app.use((req, res) => {
+  res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
+});
+
+// Global Error Handler
+app.use((err, req, res, next) => {
+  console.error("🔥 Server Error:", err.stack);
+  const origin = req.headers.origin;
+  if (origin && allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+  }
+
+  const isProd = process.env.NODE_ENV === "production";
+  res.status(err.status || 500).json({
+    message: isProd ? "Internal Server Error" : err.message || "Internal Server Error",
+    ...(isProd ? {} : { stack: err.stack }),
+  });
+});
+
+const PORT = process.env.PORT || 4002;
 httpServer.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
