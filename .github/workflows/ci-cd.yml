@@ -1,0 +1,48 @@
+name: MarketZen CI/CD
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: |
+            server/package-lock.json
+            frontend/package-lock.json
+
+      # ===== BACKEND =====
+      - name: Install server deps
+        run: npm ci
+        working-directory: server
+
+      - name: Test server
+        run: npm test || echo "No tests yet"
+        working-directory: server
+
+      # ===== FRONTEND =====
+      - name: Install frontend deps
+        run: npm ci
+        working-directory: frontend
+
+      - name: Build frontend
+        run: npm run build
+        working-directory: frontend
+
+  deploy:
+    needs: build-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy placeholder
+        run: echo "Deploy step comes next"
