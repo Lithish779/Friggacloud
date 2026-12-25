@@ -1,110 +1,263 @@
-# 🛍️ MarketZen — Boutique Luxury AI Powered E-Commerce
-
+# MarketZen — AI-Powered Luxury E-Commerce Platform
 
 <div align="center">
-  <img src="frontend/src/assets/logo.png" alt="MarketZen Logo" width="120" />
-  <p><i>Defining the standard of boutique luxury. Shop Smarter, Live Calmer.</i></p>
+  <img src="frontend/src/assets/logo.png" alt="MarketZen Logo" width="110" />
+  <p><i>Shop smarter, live calmer — a full-stack MERN e-commerce application with AI-assisted product discovery, skincare guidance, payments, and real-time support.</i></p>
 
-  [![Vercel](https://img.shields.io/badge/Vercel-Deployment-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://marketgen-ai-ecommerce.vercel.app/)
-  [![License](https://img.shields.io/badge/License-MIT-C9A84C?style=for-the-badge)](LICENSE)
+  [![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://marketgen-ai-ecommerce.vercel.app/)
+  [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/ci-cd.yml)
+  [![Stack](https://img.shields.io/badge/Stack-MERN-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](#technologies-used)
 </div>
 
 ---
 
-## 🚀 Languages and Tools...
+## Problem Statement
 
-<p align="left">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" />
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" />
-  <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" />
-</p>
+Online skincare and wellness shoppers often struggle with **decision fatigue**: large catalogs, technical ingredient lists, generic keyword search, and scattered support make it hard to know which product actually fits their skin type or routine.
 
-<p align="left">
-  <img src="https://img.shields.io/badge/Socket.io-010101?style=for-the-badge&logo=socketdotio&logoColor=white" />
-  <img src="https://img.shields.io/badge/Google_Gemini_AI-4285F4?style=for-the-badge&logo=google-gemini&logoColor=white" />
-  <img src="https://img.shields.io/badge/Razorpay-020425?style=for-the-badge&logo=razorpay&logoColor=3399FF" />
-  <img src="https://img.shields.io/badge/Resend-000000?style=for-the-badge&logo=resend&logoColor=white" />
-  <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=json-web-tokens&logoColor=000000&labelColor=white" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white" />
-</p>
+**MarketZen** solves this with a full-stack MERN commerce platform that combines:
+- Standard end-to-end e-commerce workflows (auth, catalog, wishlist, cart, addresses, coupons, Razorpay checkout, orders, reviews, seller/admin management).
+- AI-powered discovery and skincare guidance using **Google Gemini** and a **hybrid RAG retrieval pipeline**.
+- Real-time customer-to-admin messaging powered by **Socket.io**.
 
 ---
 
-## ✨ Features
+## Core Features & User Workflows
 
-### 🧠 AI-Powered Insights
-- **Smart Search**: Context-aware product discovery using Google Gemini AI.
-- **AI Skin Analyzer**: Advanced image processing for personalized skincare recommendations.
-- **AI Routine Builder**: Tailored daily wellness guides generated in real-time.
-- **Ingredient Checker**: Analyze safety and suitability of product compositions instantly.
+### Customer Workflows
+1. **Authentication & Account Management**: Register/login with email + OTP verification (**Resend API**), **JWT** sessions, or **Google OAuth 2.0**; manage saved addresses, profile, notifications, wallet, and reward coins.
+2. **Product Discovery**: Browse categories, filter and search products (with regex-safe backend queries), inspect detailed product pages, read/submit reviews, and check What's New.
+3. **Cart, Wishlist & Checkout**: Persist cart and wishlist via React Context, apply discount coupons, select saved delivery address, pay online with **Razorpay** (or supported checkout flow), and track order details/history.
+4. **AI Shopping & Skincare Assistant**:
+   - **Smart Search & Conversational AI**: Multi-turn product recommendations backed by hybrid vector + keyword retrieval (`server/services/`).
+   - **AI Skin Analyzer**: Upload a photo for Gemini-powered skin analysis and product suggestions.
+   - **AI Routine Builder**: Generate tailored daily skincare routines.
+   - **Ingredient Checker**: Evaluate product ingredient lists for safety and suitability.
+5. **Live Support Chat**: Switch between AI assistant and real-time human support rooms via **Socket.io**.
 
-### 🛡️ Secure & Seamless Experience
-- **Hybrid Authentication**: Secure Login/Signup with **Google OAuth 2.0** and custom **JWT** workflows.
-- **Bypass Connectivity Issues**: Integrated **Resend API** for reliable OTP delivery via Port 443.
-- **Premium Checkout**: End-to-end payment processing with **Razorpay**.
-- **Real-time Support**: Live concierge chat powered by **Socket.io**.
-
-### 💎 Boutique Aesthetic
-- **High-Fidelity Design**: Luxury UI elements including Glassmorphism, smooth Framer Motion transitions, and premium typography (`Playfair Display`, `Jost`).
-- **Responsive Navigation**: Robust SPA routing optimized for Vercel.
-
----
-
-## 🛠️ Installation & Setup
-
-### Prerequisites
-- Node.js (v18+)
-- MongoDB Atlas Account
-- Google AI (Gemini) API Key
-- Razorpay API Key
-
-### Backend Setup
-1. `cd server`
-2. `npm install`
-3. Create `.env` file:
-   ```env
-   PORT=4002
-   MONGO_URI=your_mongodb_uri
-   JWT_SECRET=your_secret
-   RESEND_API_KEY=your_key
-   GEMINI_API_KEY=your_key
-   RAZORPAY_KEY_ID=your_id
-   RAZORPAY_KEY_SECRET=your_secret
-   ```
-4. `npm run dev`
-
-### Frontend Setup
-1. `cd frontend`
-2. `npm install`
-3. `npm run dev`
+### Seller & Admin Workflows
+- **Seller Portal**: Manage seller product listings and bulk-upload products via CSV.
+- **Admin Dashboard**: Manage categories, products, orders, customers, marketing/coupons, settings, and live support chat queues.
 
 ---
 
-## 📁 Project Structure
+## Technologies Used
+
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | React 19, Vite 7, React Router 7, Tailwind CSS 4, Framer Motion, Axios, Socket.io Client, Recharts, Swiper, React Hot Toast |
+| **Backend** | Node.js (22+ recommended), Express 4, Mongoose 9, Socket.io, Multer, CSV Parser, JWT, bcryptjs |
+| **Database** | MongoDB / MongoDB Atlas |
+| **AI / Retrieval** | Google Gemini (`@google/generative-ai`), custom hybrid RAG retrieval (`embeddingService`, `hybridRetriever`, `intentParser`, `ragService`) |
+| **Auth, Email & Payments** | Google OAuth 2.0 (`@react-oauth/google`, `google-auth-library`), Resend API, Razorpay |
+| **Testing & CI** | Node built-in test runner (`node --test`), ESLint, Vite production build, GitHub Actions |
+
+---
+
+## Application Architecture
+
+```mermaid
+flowchart LR
+    U[Browser / React 19 + Vite] -->|REST API / JWT| E[Express 4 API Server]
+    U -->|WebSocket| S[Socket.io Support Chat]
+    E --> M[(MongoDB / Mongoose)]
+    S --> M
+    E --> G[Google Gemini AI / RAG]
+    E --> R[Razorpay Payments]
+    E --> O[Resend Email & Google OAuth]
+```
+
+### Project Structure
 
 ```text
-├── frontend/             # React (Vite) Application
-│   ├── src/
-│   │   ├── components/   # UI Fragments
-│   │   ├── context/      # State Management
-│   │   └── pages/        # Main Views
-├── server/               # Node.js + Express API
-│   ├── models/           # Mongoose Schemas
-│   ├── routes/           # REST Endpoints
-│   └── utils/            # Helper logic
+├── .github/workflows/
+│   └── ci-cd.yml             # GitHub Actions CI (npm ci, npm test, vite build)
+├── frontend/                 # React (Vite) single-page application
+│   ├── .env.example          # Frontend environment template
+│   ├── public/               # Static icons and branding
+│   └── src/
+│       ├── components/       # Navbar, Footer, ProductCard, SearchBar, SupportChat
+│       ├── context/          # CartContext, WishlistContext
+│       ├── pages/            # Customer, AI, checkout, seller, and admin/ views
+│       └── pages/api.jsx     # Shared Axios instance + JWT interceptor + API_BASE_URL
+├── server/                   # Node.js + Express REST API & Socket.io server
+│   ├── .env.example          # Backend environment template
+│   ├── config/cors.js        # Centralized CORS origin configuration
+│   ├── controllers/          # Admin and Razorpay payment controllers
+│   ├── middleware/           # JWT auth (protect) and role guard (adminAuth)
+│   ├── models/               # Mongoose schemas (User, Product, Order, Message, etc.)
+│   ├── routes/               # Modular Express route handlers
+│   ├── scripts/              # Seeding, embedding sync, and RAG verification scripts
+│   ├── services/             # Gemini AI & hybrid RAG retrieval modules
+│   ├── tests/                # Automated unit and HTTP validation tests (node:test)
+│   ├── utils/                # OTP generation/hashing and input sanitization helpers
+│   └── server1.js            # Express + Socket.io entrypoint (default port 4002)
 └── README.md
 ```
 
 ---
 
-<div align="center">
-  <p>Built with ❤️ for a better shopping experience.</p>
-  <b><a href="https://github.com/Lithish779/Ecommerce">GitHub Repo</a> • <a href="https://marketgen-ai-ecommerce.vercel.app/">Live Demo</a></b>
-</div>
+## API Overview
+
+| Prefix | Purpose |
+| --- | --- |
+| `GET /api/health` | Service health check (uptime + MongoDB connection status) |
+| `/auth` | Signup, login, OTP verification, Google OAuth, token flows |
+| `/products` | Product listing, regex-safe search, product detail lookup, CSV bulk upload |
+| `/api/address` | Saved shipping address CRUD |
+| `/orders` | Order creation and history |
+| `/wishlist` | Wishlist management |
+| `/coupons` | Coupon lookup and application |
+| `/payment` | Razorpay order creation and HMAC signature verification |
+| `/api/reviews` | Product reviews |
+| `/api/ai` | Gemini chat, skin analyzer, routine builder, ingredient checker |
+| `/api/chat/:room` | Chat room history (validates room identifier format) |
+| `/admin` & `/api/admin` | Seller upload and admin management APIs |
+
+---
+
+## Setup & Installation
+
+### Prerequisites
+- **Node.js** `22.x` (compatible with `18+`)
+- **npm** `10+`
+- **MongoDB** URI (local MongoDB or MongoDB Atlas)
+- API keys for optional third-party integrations: **Google Gemini**, **Razorpay** (test mode), **Resend**, **Google OAuth**
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/Lithish779/Friggacloud.git
+cd Friggacloud
+```
+
+### 2. Backend setup
+```bash
+cd server
+npm install
+cp .env.example .env
+```
+Fill in `server/.env` (at minimum `MONGO_URI` and `JWT_SECRET` for core startup; add `GEMINI_API_KEY`, `RESEND_API_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `GOOGLE_CLIENT_ID` for those integrations):
+```env
+PORT=4002
+NODE_ENV=development
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<dbname>
+JWT_SECRET=replace_with_a_strong_random_secret
+CLIENT_URL=http://localhost:5173
+```
+
+### 3. Frontend setup
+```bash
+cd ../frontend
+npm install
+cp .env.example .env
+```
+Optional `frontend/.env` values:
+```env
+VITE_API_URL=http://localhost:4002
+VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
+VITE_RAZORPAY_KEY_ID=rzp_test_your_key_id
+```
+
+---
+
+## Running the Application
+
+Run both servers in separate terminals:
+
+```bash
+# Terminal 1 — Backend API & Socket.io (http://localhost:4002)
+cd server
+npm run dev
+```
+
+```bash
+# Terminal 2 — Frontend Vite dev server (http://localhost:5173)
+cd frontend
+npm run dev
+```
+
+Verify the backend health endpoint:
+```bash
+curl http://localhost:4002/api/health
+```
+
+---
+
+## Testing, Verification & Debugging
+
+### Run automated backend tests
+Uses Node's built-in test runner (`node:test`) with zero extra test dependencies:
+```bash
+cd server
+npm test
+```
+What is covered (13 passing tests):
+- `tests/utils.test.js`: OTP generation/SHA-256 hashing, regex escaping, chat room ID validation, CORS origin deduplication with `CLIENT_URL`.
+- `tests/middleware.test.js`: JWT `protect` middleware (`401` on missing/invalid tokens, `req.userId` population on valid tokens) and `adminAuth` role guard (`403` for missing/non-admin users, allow for admin).
+- `tests/http.test.js`: Express HTTP tests for empty search query, `400` on malformed product ObjectId, chat room ID validation, `404` JSON responses, and production error handler non-leakage.
+
+### Build the frontend
+```bash
+cd frontend
+npm run build
+```
+
+### CI Pipeline
+[`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) runs on pushes and pull requests to `main`:
+1. `npm ci` and `npm test` in `server/` (strict — no error masking).
+2. `npm ci` and `npm run build` in `frontend/`.
+
+### Bugs Identified & Fixed During Hardening
+1. **Hardcoded API keys removed**: Replaced hardcoded Gemini API keys in `server/test_*.js` scripts with `process.env.GEMINI_API_KEY` and removed the hardcoded Razorpay test key from `Checkout.jsx` (now reads `VITE_RAZORPAY_KEY_ID`).
+2. **Backend/frontend port mismatch**: `server/server1.js` previously defaulted to `4001` while `frontend/src/pages/api.jsx` and docs expected `4002`. Aligned default port to `4002`.
+3. **Duplicated CORS configuration & Socket URL**: Centralized CORS origins in `server/config/cors.js` (with `CLIENT_URL` env support) and switched `SupportChat.jsx` to reuse `API_BASE_URL` instead of hardcoding the Render URL.
+4. **Input validation & error handling**:
+   - Escaped user input before building MongoDB `$regex` filters (`productRoutes.js`, `Products11.js`).
+   - Added `mongoose.isValidObjectId` check so invalid product IDs return `400` instead of `500`.
+   - Added missing/empty CSV file checks on `/products/bulk-upload`.
+   - Validated chat room IDs on `GET /api/chat/:room` and Socket.io room events.
+   - Replaced `Math.random()` OTP generation with `crypto.randomInt`.
+   - Added `GET /api/health`, JSON `404` handling, and production-safe error responses (hides stack traces and internal error details when `NODE_ENV=production`).
+
+---
+
+## Known Limitations
+
+- **Legacy duplicate files remain in `server/`**: `server/routes/address.js` (superseded by `addressRoutes.js`), `server/routes/admin.js`, and `server/models/usera.js` are kept for reference and can be removed in a future cleanup pass.
+- **Guest support chat authorization**: `SupportChat.jsx` and `AdminSupport.jsx` support unauthenticated guest room IDs, so `GET /api/chat/:room` currently validates room ID format rather than enforcing per-room JWT ownership. Full room-scoped auth tokens should be added before storing sensitive conversations.
+- **Hardcoded Socket URL in `AdminSupport.jsx`**: Unlike `SupportChat.jsx`, `frontend/src/pages/admin/AdminSupport.jsx` still points directly to the hosted Render URL for admin support sockets/requests.
+- **Database & third-party integration tests**: Current automated tests verify utilities, middleware, and HTTP validation without requiring a live MongoDB instance or external AI/payment credentials.
+- **Frontend bundle size**: Vite warns that the main JS chunk exceeds 500 kB; route-level lazy loading (`React.lazy` / `Suspense`) would improve initial load time.
+- **Directory naming typo**: `frontend/src/catageory/Skin.jsx` preserves a legacy folder name to avoid breaking imports.
+
+---
+
+## Screenshots & Demo
+
+- **Live Deployment**: https://marketgen-ai-ecommerce.vercel.app/
+- **Repository**: https://github.com/Lithish779/Friggacloud
+
+> Add your screenshots to `docs/screenshots/` and link them below before final submission:
+
+| View | Screenshot |
+| --- | --- |
+| Home & Smart Search | `<!-- docs/screenshots/home.png -->` |
+| Product Details & Reviews | `<!-- docs/screenshots/product-details.png -->` |
+| Cart & Razorpay Checkout | `<!-- docs/screenshots/checkout.png -->` |
+| AI Skin Analyzer / Routine Builder | `<!-- docs/screenshots/ai-assistant.png -->` |
+| Admin Dashboard / Live Support | `<!-- docs/screenshots/admin.png -->` |
+| CodeZero (`frigga.code0`) Workspace | `<!-- docs/screenshots/code0.png -->` |
+
+---
+
+## AI Development Experience — Code0 (CodeZero)
+
+> **Action required before submission:** Install and use the [Code0 VS Code Extension (`frigga.code0`)](https://marketplace.visualstudio.com/items?itemName=frigga.code0) on this repository and replace the placeholder entries below with the **3–5 real activities** you performed, what you independently verified, and the outcome.
+
+| # | Development Task | How Code0 Helped | What I Independently Verified | Final Outcome |
+| --- | --- | --- | --- | --- |
+| 1 | _e.g., Codebase & route graph understanding_ | _Describe how Code0 mapped frontend pages, Express routes, and Mongoose models._ | _State files/routes you checked directly._ | _Summarize result._ |
+| 2 | _e.g., Security & error-handling review_ | _Describe findings/suggestions from Code0._ | _State manual/curl checks you ran._ | _Summarize fix._ |
+| 3 | _e.g., Automated testing setup_ | _Describe how Code0 helped draft or review tests._ | _State `npm test` output you verified._ | _Summarize result._ |
+| 4 | _Optional task 4_ | _Fill in if used._ | _Fill in verification steps._ | _Fill in outcome._ |
+| 5 | _Optional task 5_ | _Fill in if used._ | _Fill in verification steps._ | _Fill in outcome._ |
