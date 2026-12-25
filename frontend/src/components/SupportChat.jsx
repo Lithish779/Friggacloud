@@ -2,9 +2,9 @@ import React, { useState, useEffect, useRef } from "react";
 import { io } from "socket.io-client";
 import { Link } from "react-router-dom";
 import { FaComments, FaTimes, FaPaperPlane, FaHeadset } from "react-icons/fa";
-import { API } from "../pages/api.jsx";
+import { API, API_BASE_URL } from "../pages/api.jsx";
 
-const socket = io("https://ecommerce-x4vm.onrender.com");
+const socket = io(API_BASE_URL);
 
 const SupportChat = () => {
   const [isOpen, setIsOpen] = useState(false);

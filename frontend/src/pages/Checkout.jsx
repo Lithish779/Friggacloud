@@ -107,8 +107,15 @@ export default function Checkout() {
       const orderRes = await API.post("/payment/order", { amount: total });
       const { id: order_id, currency, amount: razorpayAmount } = orderRes.data;
 
+      const razorpayKey = import.meta.env.VITE_RAZORPAY_KEY_ID;
+      if (!razorpayKey) {
+        toast.error("Razorpay key is not configured (set VITE_RAZORPAY_KEY_ID).");
+        setIsPaying(false);
+        return;
+      }
+
       const options = {
-        key: "rzp_test_RtAEhhoLIQ49vG", // Public Key (Hardcoded for simplicity, usually from env)
+        key: razorpayKey,
         amount: razorpayAmount,
         currency,
         name: "Marketzen",

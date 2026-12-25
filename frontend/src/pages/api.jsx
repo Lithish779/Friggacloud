@@ -1,26 +1,19 @@
-// import axios from "axios";
-
-// export const API = axios.create({
-//   baseURL: "http://localhost:4001",
-// });
-
 import axios from "axios";
 
-// export const API = axios.create({
-//   baseURL: "http://localhost:4001",
-//   headers: {
-//     "Content-Type": "application/json",
-//   },
-// });
 const getBaseURL = () => {
+  if (import.meta.env?.VITE_API_URL) {
+    return import.meta.env.VITE_API_URL.replace(/\/+$/, "");
+  }
   if (typeof window !== "undefined" && window.location.hostname === "localhost") {
     return "http://localhost:4002";
   }
   return "https://ecommerce-x4vm.onrender.com";
 };
 
+export const API_BASE_URL = getBaseURL();
+
 export const API = axios.create({
-  baseURL: getBaseURL(),
+  baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },
