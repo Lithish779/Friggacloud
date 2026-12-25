@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { io } from "socket.io-client";
 import { FaPaperPlane, FaUserCircle, FaHeadset, FaSearch, FaStar } from "react-icons/fa";
-import axios from "axios";
+import { API, API_BASE_URL } from "../api.jsx";
 
-const socket = io("https://ecommerce-x4vm.onrender.com");
+const socket = io(API_BASE_URL);
 
 const AdminSupport = () => {
   const [activeUsers, setActiveUsers] = useState([]);
@@ -19,7 +19,7 @@ const AdminSupport = () => {
 
     const fetchUsers = async () => {
       try {
-        const res = await axios.get("https://ecommerce-x4vm.onrender.com/api/admin/chat-users");
+        const res = await API.get("/api/admin/chat-users");
         setActiveUsers(res.data);
       } catch (err) {
         console.error("Error fetching chat users:", err);
@@ -49,7 +49,7 @@ const AdminSupport = () => {
 
   useEffect(() => {
     if (selectedUser) {
-      axios.get(`https://ecommerce-x4vm.onrender.com/api/chat/${selectedUser._id}`)
+      API.get(`/api/chat/${selectedUser._id}`)
         .then(res => setChat(res.data))
         .catch(err => console.error("Error fetching chat history:", err));
       

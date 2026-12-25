@@ -4,7 +4,8 @@
   <img src="frontend/src/assets/logo.png" alt="MarketZen Logo" width="110" />
   <p><i>Shop smarter, live calmer — a full-stack MERN e-commerce application with AI-assisted product discovery, skincare guidance, payments, and real-time support.</i></p>
 
-  [![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://marketgen-ai-ecommerce.vercel.app/)
+  [![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://frontend-nine-orcin-72.vercel.app/)
+  [![API Health](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://friggacloud.onrender.com/api/health)
   [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/ci-cd.yml)
   [![Stack](https://img.shields.io/badge/Stack-MERN-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](#technologies-used)
 </div>
@@ -225,7 +226,6 @@ npm run build
 
 - **Legacy duplicate files remain in `server/`**: `server/routes/address.js` (superseded by `addressRoutes.js`), `server/routes/admin.js`, and `server/models/usera.js` are kept for reference and can be removed in a future cleanup pass.
 - **Guest support chat authorization**: `SupportChat.jsx` and `AdminSupport.jsx` support unauthenticated guest room IDs, so `GET /api/chat/:room` currently validates room ID format rather than enforcing per-room JWT ownership. Full room-scoped auth tokens should be added before storing sensitive conversations.
-- **Hardcoded Socket URL in `AdminSupport.jsx`**: Unlike `SupportChat.jsx`, `frontend/src/pages/admin/AdminSupport.jsx` still points directly to the hosted Render URL for admin support sockets/requests.
 - **Database & third-party integration tests**: Current automated tests verify utilities, middleware, and HTTP validation without requiring a live MongoDB instance or external AI/payment credentials.
 - **Frontend bundle size**: Vite warns that the main JS chunk exceeds 500 kB; route-level lazy loading (`React.lazy` / `Suspense`) would improve initial load time.
 - **Directory naming typo**: `frontend/src/catageory/Skin.jsx` preserves a legacy folder name to avoid breaking imports.
@@ -234,7 +234,8 @@ npm run build
 
 ## Screenshots & Demo
 
-- **Live Deployment**: https://marketgen-ai-ecommerce.vercel.app/
+- **Live Frontend (Vercel)**: https://frontend-nine-orcin-72.vercel.app/
+- **Live Backend API (Render)**: https://friggacloud.onrender.com/api/health
 - **Repository**: https://github.com/Lithish779/Friggacloud
 
 > Add your screenshots to `docs/screenshots/` and link them below before final submission:

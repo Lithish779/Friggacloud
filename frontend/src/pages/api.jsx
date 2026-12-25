@@ -7,7 +7,7 @@ const getBaseURL = () => {
   if (typeof window !== "undefined" && window.location.hostname === "localhost") {
     return "http://localhost:4002";
   }
-  return "https://ecommerce-x4vm.onrender.com";
+  return "https://friggacloud.onrender.com";
 };
 
 export const API_BASE_URL = getBaseURL();

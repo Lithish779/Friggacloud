@@ -4,6 +4,7 @@ const DEFAULT_ALLOWED_ORIGINS = [
   "http://localhost:3000",
   "https://ecommerce-7lph.vercel.app",
   "https://marketgen-ai-ecommerce.vercel.app",
+  "https://frontend-nine-orcin-72.vercel.app",
 ];
 
 /**
