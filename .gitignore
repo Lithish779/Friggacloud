@@ -1,0 +1,16 @@
+node_modules/
+server/node_modules/
+frontend/node_modules/
+client/node_modules/
+.env
+**/.env
+.env.*
+frontend/dist/
+.DS_Store
+*.log
+server/uploads/
+server/server_log.txt
+server/out.txt
+server/models.txt
+server/temp_*.txt
+server/temp_prods.json
